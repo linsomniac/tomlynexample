@@ -1,0 +1,76 @@
+# Example TOML file for parser testing
+
+title = "TOML Parser Test"
+
+[owner]
+name = "Sean"
+dob = 1979-05-27T07:32:00-08:00
+
+[database]
+enabled = true
+ports = [8000, 8001, 8002]
+data = [["delta", "phi"], [3.14]]
+temp_targets = { cpu = 79.5, case = 72.0 }
+connection_max = 5000
+
+[servers]
+
+  [servers.alpha]
+  ip = "10.0.0.1"
+  role = "frontend"
+
+  [servers.beta]
+  ip = "10.0.0.2"
+  role = "backend"
+
+[strings]
+basic = "I'm a basic string"
+literal = 'No \escapes \here'
+multiline_basic = """
+Roses are red
+Violets are blue"""
+multiline_literal = '''
+First line
+Second line'''
+with_escapes = "tab:\there, newline:\nhere, unicode: \u0041"
+
+[integers]
+positive = 42
+negative = -17
+hex = 0xDEADBEEF
+oct = 0o755
+bin = 0b11010110
+with_underscores = 1_000_000
+
+[floats]
+pi = 3.14159
+negative_float = -0.01
+exponent = 5e+22
+both = 6.626e-34
+infinity = inf
+neg_infinity = -inf
+not_a_number = nan
+
+[dates]
+odt1 = 1979-05-27T07:32:00Z
+odt2 = 1979-05-27T00:32:00-07:00
+ldt = 1979-05-27T07:32:00
+ld = 1979-05-27
+lt = 07:32:00
+
+[[products]]
+name = "Hammer"
+sku = 738594937
+color = "red"
+in_stock = true
+
+[[products]]
+name = "Nail"
+sku = 284758393
+color = "grey"
+in_stock = false
+
+[[products]]
+name = "" # empty string is valid
+sku = 0
+in_stock = true
