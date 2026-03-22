@@ -1,0 +1,441 @@
+# =============================================================================
+# DEEP SPACE STATION "AURORA" -- Master Configuration
+# =============================================================================
+# This TOML file exercises every major feature of the TOML v1.0 specification.
+# It is designed to serve as a comprehensive test fixture for TOML parsers.
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# 1. BASIC KEY/VALUE PAIRS
+#    Keys on the left, values on the right, separated by '='.
+#    TOML supports strings, integers, floats, booleans, and date/time types.
+# ---------------------------------------------------------------------------
+
+station_name = "Aurora Deep Space Station"
+designation  = "DSS-7"
+operational  = true
+crew_count   = 142
+hull_integrity = 99.97
+commission_date = 2184-03-15
+
+# ---------------------------------------------------------------------------
+# 2. BARE KEYS vs QUOTED KEYS
+#    Bare keys may only contain A-Za-z0-9, dashes, and underscores.
+#    Quoted keys allow a much wider range of characters.
+# ---------------------------------------------------------------------------
+
+"station.motto" = "Ad Astra Per Aspera"    # quoted key containing a dot literal
+""              = "empty key is valid"       # the empty string is a valid key
+"127.0.0.1"    = "loopback"                 # IP address as a key
+"cha\u0072acter" = "unicode escape in key"  # resolves to "character"
+
+# ---------------------------------------------------------------------------
+# 3. DOTTED KEYS
+#    Dots in bare (unquoted) keys define nested structure inline.
+#    These are equivalent to nested tables but more concise.
+# ---------------------------------------------------------------------------
+
+reactor.type          = "Tokamak Mk-IV"
+reactor.fuel          = "Deuterium-Tritium"
+reactor.output_mw     = 8400
+reactor.containment   = true
+reactor.last_service  = 2185-11-01T06:00:00Z
+
+# Deeper nesting via dotted keys
+life_support.oxygen.level_percent   = 20.9
+life_support.oxygen.pressure_kpa    = 101.3
+life_support.nitrogen.level_percent = 78.1
+life_support.co2.scrubber_active    = true
+
+# ---------------------------------------------------------------------------
+# 4. STRING TYPES
+#    TOML has four string types:
+#      - Basic strings (double quotes): support escape sequences
+#      - Literal strings (single quotes): no escaping, what you see is what you get
+#      - Multi-line basic strings (triple double quotes)
+#      - Multi-line literal strings (triple single quotes)
+# ---------------------------------------------------------------------------
+
+[strings]
+# Basic string with escape sequences
+welcome_message   = "Welcome aboard the \u0041urora!\nPlease report to deck 7.\tThank you."
+path_with_escapes = "C:\\Stations\\Aurora\\logs\\main.log"
+with_unicode      = "Greek letter omega: \u03A9, smiley: \U0001F680"
+
+# Literal string -- backslashes and escapes are treated literally
+regex_pattern     = 'debug\.log\.\d{4}-\d{2}-\d{2}'
+windows_path      = 'C:\Stations\Aurora\data'
+
+# Multi-line basic string -- newlines are preserved; first newline is trimmed
+mission_briefing  = """
+The Aurora station is tasked with deep-space observation \
+and relay communications for the outer colonies.
+
+Current objectives:
+  1. Monitor the Kepler-442 system
+  2. Relay signals from Proxima outpost
+  3. Conduct zero-g crystal growth experiments"""
+
+# Multi-line literal string -- no escaping at all; first newline is trimmed
+raw_telemetry     = '''
+<packet>
+  <source>DSS-7</source>
+  <signal strength="87.3%" />
+  <timestamp>2185-12-01T00:00:00Z</timestamp>
+</packet>'''
+
+# Line-ending backslash in multi-line basic strings trims newline + whitespace
+long_description  = """\
+  This is a single long line that was \
+  split across multiple lines in the \
+  source file for readability.\
+  """
+
+# ---------------------------------------------------------------------------
+# 5. INTEGER FORMATS
+#    TOML supports decimal, hexadecimal (0x), octal (0o), and binary (0b).
+#    Underscores can be used as visual separators.
+# ---------------------------------------------------------------------------
+
+[integers]
+crew_quarters     = 142
+cargo_bays        = +7               # explicit positive sign
+temperature_hold  = -40              # negative integer
+budget_credits    = 1_000_000_000    # underscores for readability
+hex_color_accent  = 0xAA55FF         # hexadecimal
+hex_upper         = 0xDEAD_BEEF      # hex with underscores
+file_permissions  = 0o755            # octal
+sensor_flags      = 0b1010_0001_1100 # binary with underscores
+zero              = 0                # plain zero
+positive_zero     = +0
+negative_zero     = -0
+
+# ---------------------------------------------------------------------------
+# 6. FLOAT VALUES AND SPECIAL FLOATS
+#    Standard floats, exponent notation, and the special values
+#    inf, +inf, -inf, nan, +nan, -nan.
+# ---------------------------------------------------------------------------
+
+[floats]
+pi                  = 3.14159265358979
+planck_constant     = 6.626e-34        # exponent form
+avogadro            = 6.022_140_76e+23 # underscores in floats
+neg_float           = -0.001
+fractional_only     = 0.5              # leading zero required in TOML
+
+# Special float values
+positive_infinity   = inf
+negative_infinity   = -inf
+explicit_pos_inf    = +inf
+not_a_number        = nan
+positive_nan        = +nan
+negative_nan        = -nan
+
+# ---------------------------------------------------------------------------
+# 7. BOOLEAN VALUES
+# ---------------------------------------------------------------------------
+
+[security]
+shields_active       = true
+weapons_armed        = false
+intruder_alert       = false
+self_destruct_armed  = false
+
+# ---------------------------------------------------------------------------
+# 8. DATE AND TIME VALUES
+#    TOML supports four date/time types:
+#      - Offset Date-Time (full timestamp with timezone)
+#      - Local Date-Time (no timezone)
+#      - Local Date
+#      - Local Time
+# ---------------------------------------------------------------------------
+
+[schedule]
+# Offset Date-Time (RFC 3339) -- includes timezone offset
+launch_utc           = 2184-03-15T09:30:00Z           # Z = UTC
+launch_local         = 2184-03-15T14:30:00+05:00       # UTC+5
+arrival              = 2184-06-22T18:45:00-04:00        # UTC-4
+# Space-separated date and time (T can be replaced by space per TOML spec)
+decommission_plan    = 2250-01-01 00:00:00Z
+
+# Local Date-Time (no timezone information)
+next_maintenance     = 2186-01-10T08:00:00
+crew_rotation        = 2185-07-01T12:00:00
+
+# Local Date (date only)
+founded              = 2180-06-15
+fiscal_year_start    = 2186-01-01
+
+# Local Time (time only)
+morning_shift_start  = 06:00:00
+evening_shift_start  = 18:00:00
+precise_time         = 14:30:00.123456   # fractional seconds
+
+# ---------------------------------------------------------------------------
+# 9. STANDARD TABLES
+#    Defined with [table_name]. All key/value pairs beneath belong
+#    to that table until the next table header or EOF.
+# ---------------------------------------------------------------------------
+
+[navigation]
+system         = "Kepler-442"
+coordinates    = { x = 1234.56, y = -789.01, z = 42.0 }
+heading_deg    = 127.45
+speed_kps      = 29800
+autopilot      = true
+
+[navigation.star_chart]
+version    = "3.2.1"
+last_sync  = 2185-12-01T00:00:00Z
+entries    = 4_587_232
+
+# ---------------------------------------------------------------------------
+# 10. NESTED TABLES (via headers)
+#     Tables can be nested arbitrarily deep using dotted table headers.
+# ---------------------------------------------------------------------------
+
+[decks]
+
+  [decks.command]
+  level    = 1
+  purpose  = "Bridge and command operations"
+  crew     = 12
+
+  [decks.engineering]
+  level    = 7
+  purpose  = "Reactor and propulsion systems"
+  crew     = 35
+
+    [decks.engineering.subdeck_a]
+    designation = "Primary reactor bay"
+    hazard_level = "HIGH"
+
+    [decks.engineering.subdeck_b]
+    designation = "Auxiliary power systems"
+    hazard_level = "MODERATE"
+
+  [decks.residential]
+  level    = 3
+  purpose  = "Crew quarters and recreation"
+  crew     = 95
+
+# ---------------------------------------------------------------------------
+# 11. INLINE TABLES
+#     Compact, single-line table syntax using curly braces.
+#     Inline tables are intended for small, self-contained data.
+# ---------------------------------------------------------------------------
+
+[communication]
+primary_antenna   = { type = "Phased Array", gain_db = 45.2, active = true }
+backup_antenna    = { type = "Dish", gain_db = 38.7, active = false }
+encryption        = { algorithm = "AES-256-GCM", key_rotation_days = 30 }
+empty_config      = {}    # empty inline table is valid
+
+# Inline table with dotted keys inside
+relay_node        = { id = 7, location.sector = "Gamma", location.distance_ly = 4.24 }
+
+# ---------------------------------------------------------------------------
+# 12. ARRAYS
+#     Arrays can contain values of the same type. Nested arrays are allowed.
+#     Trailing commas are permitted. Arrays can span multiple lines.
+# ---------------------------------------------------------------------------
+
+[inventory]
+# Simple arrays
+docking_ports    = [1, 2, 3, 4, 5, 6]
+sensor_types     = ["infrared", "ultraviolet", "x-ray", "gravitational"]
+power_readings   = [98.2, 97.8, 99.1, 100.0]
+bay_operational  = [true, true, false, true, true, false]
+
+# Multi-line array with trailing comma
+critical_systems = [
+  "reactor",
+  "life_support",
+  "navigation",
+  "communication",
+  "shields",          # trailing comma is fine
+]
+
+# Nested arrays (array of arrays)
+shift_schedule = [
+  ["Alice", "Bob", "Carol"],
+  ["Dave", "Eve", "Frank"],
+  ["Grace", "Heidi", "Ivan"],
+]
+
+# Array of inline tables (different from array of tables syntax)
+quick_contacts = [
+  { name = "Mission Control", freq_mhz = 2400.5 },
+  { name = "Proxima Relay", freq_mhz = 8100.0 },
+  { name = "Emergency Beacon", freq_mhz = 121.5 },
+]
+
+# Nested arrays with mixed depth
+matrix_3x3 = [
+  [1, 0, 0],
+  [0, 1, 0],
+  [0, 0, 1],
+]
+
+# Empty array
+unassigned_modules = []
+
+# ---------------------------------------------------------------------------
+# 13. ARRAY OF TABLES
+#     Defined with [[double_brackets]]. Each occurrence creates a new
+#     element in an array of tables. This is how you represent arrays
+#     of complex objects.
+# ---------------------------------------------------------------------------
+
+[[crew_manifest]]
+name        = "Captain Elara Vasquez"
+rank        = "Captain"
+department  = "Command"
+serial      = 0xA1B2C3
+boarding    = 2184-03-15T09:00:00Z
+clearance   = 10
+active      = true
+
+[[crew_manifest]]
+name        = "Dr. Kenji Tanaka"
+rank        = "Chief Medical Officer"
+department  = "Medical"
+serial      = 0xD4E5F6
+boarding    = 2184-03-15T09:15:00Z
+clearance   = 8
+active      = true
+
+[[crew_manifest]]
+name        = "Lt. Cmdr. Osei Mensah"
+rank        = "Chief Engineer"
+department  = "Engineering"
+serial      = 0x789ABC
+boarding    = 2184-03-14T22:00:00-05:00
+clearance   = 9
+active      = true
+
+# ---------------------------------------------------------------------------
+# 14. NESTED ARRAY OF TABLES
+#     Array of tables can be nested inside other tables or arrays of tables.
+#     This tests deeper structural nesting.
+# ---------------------------------------------------------------------------
+
+[[modules]]
+name     = "Habitation Module Alpha"
+capacity = 50
+online   = true
+
+  [[modules.subsystems]]
+  name   = "Air Recycler"
+  status = "nominal"
+  uptime = 99.98
+
+  [[modules.subsystems]]
+  name   = "Water Purifier"
+  status = "nominal"
+  uptime = 99.85
+
+  [[modules.subsystems]]
+  name   = "Thermal Regulator"
+  status = "degraded"
+  uptime = 87.3
+
+[[modules]]
+name     = "Science Lab Beta"
+capacity = 20
+online   = true
+
+  [[modules.subsystems]]
+  name   = "Spectrometer Array"
+  status = "nominal"
+  uptime = 100.0
+
+  [[modules.subsystems]]
+  name   = "Sample Containment"
+  status = "nominal"
+  uptime = 99.99
+
+[[modules]]
+name     = "Cargo Bay Gamma"
+capacity = 200
+online   = false          # currently in maintenance
+
+  # No subsystems for this module -- the array will be absent (not empty)
+
+# ---------------------------------------------------------------------------
+# 15. SUPER-TABLE DEFINITION ORDERING
+#     In TOML, you can define sub-tables before their parent table header
+#     appears, as long as you define them via dotted keys or later headers.
+#     This tests that the parser handles forward-references correctly.
+# ---------------------------------------------------------------------------
+
+# Define a sub-key first via dotted key, then fill in the parent table
+alerts.critical_count = 0
+
+[alerts]
+enabled        = true
+max_per_hour   = 100
+escalation     = "immediate"
+
+[alerts.thresholds]
+hull_breach    = 0.01
+radiation      = 500.0
+temperature    = 350.0
+oxygen_low     = 18.0
+
+# ---------------------------------------------------------------------------
+# 16. MIXED BAG: EDGE CASES AND TRICKY CONSTRUCTS
+#     Additional tests for parser robustness.
+# ---------------------------------------------------------------------------
+
+[edge_cases]
+# Extremely long integer
+big_number = 9_999_999_999_999_999
+
+# String that looks like other types (but it's still a string)
+looks_like_bool   = "true"
+looks_like_int    = "42"
+looks_like_float  = "3.14"
+looks_like_date   = "2024-01-01"
+
+# Keys with special characters (must be quoted)
+"key with spaces"         = "value"
+"key.with.dots"           = "not a nested table"
+"key\twith\ttabs"         = "tabs in key via escape"
+""                         = "empty key again (overrides earlier if in same table... but this is a different table)"
+
+# Unicode in values
+starship_name   = "\u0394\u03B5\u03BB\u03C4\u03B1 Flyer"   # Delta Flyer in Greek + English
+emoji_test      = "\U0001F30D\U0001F680\U00002B50"            # Earth, rocket, star
+
+# Multiline with only whitespace content
+whitespace_string = """   """
+
+# Single-character strings
+single_char_basic   = "x"
+single_char_literal = 'y'
+
+# ---------------------------------------------------------------------------
+# 17. DEEPLY NESTED STRUCTURE
+#     Tests the parser's handling of significant nesting depth.
+# ---------------------------------------------------------------------------
+
+[systems.propulsion.main_engine.nozzle.thermal_coating]
+material     = "Reinforced Carbon-Carbon"
+thickness_mm = 12.7
+max_temp_c   = 1_650
+
+[systems.propulsion.main_engine.nozzle.injector]
+type         = "pintle"
+flow_rate    = 2400.0
+
+[systems.propulsion.main_engine.fuel_pump]
+manufacturer = "Aerojet Rocketdyne"
+model        = "RS-25D"
+pressure_mpa = 21.2
+
+# ---------------------------------------------------------------------------
+# End of configuration.
+# "The cosmos is within us. We are made of star-stuff."
+#   -- Carl Sagan
+# ---------------------------------------------------------------------------

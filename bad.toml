@@ -1,0 +1,32 @@
+# Intentionally malformed TOML for error-handling tests
+# AIDEV-NOTE: Every section below contains a different kind of TOML syntax error.
+# Feed this file to the parser and confirm it rejects it with a clear message.
+
+# Error 1: Bare key contains illegal character (space without quoting)
+bad key = "spaces in bare keys are illegal"
+
+# Error 2: Duplicate table header
+[duplicate]
+x = 1
+[duplicate]
+y = 2
+
+# Error 3: Missing value after equals
+missing_value =
+
+# Error 4: Unterminated basic string
+unterminated = "this string never ends
+
+# Error 5: Trailing comma in inline table (not allowed in TOML)
+bad_inline = { a = 1, b = 2, }
+
+# Error 6: Mixed types in array (TOML v0.5 forbids this; Tomlyn may still parse it)
+mixed_array = [1, "two", 3.0]
+
+# Error 7: Invalid date format
+bad_date = 2026-13-45
+
+# Error 8: Redefining a key within the same table
+[redefined]
+name = "first"
+name = "second"
